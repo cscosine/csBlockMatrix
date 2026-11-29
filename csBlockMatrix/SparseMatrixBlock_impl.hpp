@@ -110,7 +110,7 @@ template <class T, int Ordering, int BR, int BC, int NBR, int NBC>
 template <class BaseT>
 SparseMatrixBlock<T, Ordering, BR, BC, NBR, NBC>::InnerIterator<BaseT>::InnerIterator(BaseT &sm, int outer, int curId,
                                                                                       int lastId)
-    : _sm(&sm), _outer(outer), _curId(curId), _lastId(lastId) {}
+    : _outer(outer), _sm(&sm), _curId(curId), _lastId(lastId) {}
 
 template <class T, int Ordering, int BR, int BC, int NBR, int NBC>
 template <class BaseT>

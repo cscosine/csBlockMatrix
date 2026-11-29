@@ -11,7 +11,7 @@ template <int Ordering>
 template <int BR, int BC, int NBR, int NBC>
 SparsityPatternBlockDescriptor<Ordering>::SparsityPatternBlockDescriptor(
     const SparsityPattern<Ordering> &sp, const MatrixBlockDescriptor<BR, BC, NBR, NBC> &bd)
-    : _outerStrides(sp.outerSize()), _offsets(sp.outerSize()), _nonZeroCoeffs(0) {
+    : _nonZeroCoeffs(0), _outerStrides(sp.outerSize()), _offsets(sp.outerSize()) {
 
   if (Ordering == csBlockMatrix::ColMajor) {
     computeStrides(sp, bd.colDescription(), bd.rowDescription());
