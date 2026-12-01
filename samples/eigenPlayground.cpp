@@ -11,9 +11,10 @@ void testBlocks() {
   Eigen::MatrixXd md(10, 20);
 
   auto bs = ms.block<2, 2>(0, 0, 2, 2);
-  auto bm = md.block<2, 2>(0, 0, 2, 2);
+  // never read: to look at in the debugger
+  [[maybe_unused]] auto bm = md.block<2, 2>(0, 0, 2, 2);
 
-  auto bbs = bs.block<2, 1>(0, 0, 2, 1);
+  [[maybe_unused]] auto bbs = bs.block<2, 1>(0, 0, 2, 1);
 }
 
 const int N = 1000000;
